@@ -1,0 +1,46 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#1f2440;touch-action:none;user-select:none;-webkit-user-select:none}
+#night,#bg,#paper,canvas{position:fixed;inset:0;width:100%;height:100%}
+canvas{pointer-events:none}
+#night{opacity:0;transition:opacity 2.5s}
+#bg{background:#1f2440 url(../assets/background/christmas_night_tree_left_snowman_right.png) center bottom/cover no-repeat;animation:breathe 18s ease-in-out infinite alternate;transform-origin:50% 100%}
+#paper{background:#F4EBDD url(../assets/background/christmas_gift_backdrop.png) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 2.5s,visibility 2.5s}
+#gift{position:relative;width:min(560px,94vw,82vh);aspect-ratio:443/372;border:0;background:none;cursor:pointer;animation:in 1.6s both,float 5s 1.6s ease-in-out infinite;transition:filter .4s,scale .4s}
+#gift:hover{filter:brightness(1.06);scale:1.025}
+#gift img{position:absolute;inset:0;width:100%;opacity:0;transition:opacity .45s;-webkit-mask:radial-gradient(closest-side,#000 70%,transparent);mask:radial-gradient(closest-side,#000 70%,transparent)}
+#gift img:first-child{opacity:1}
+#tap{font:italic 22px 'EB Garamond',serif;color:#88745D;animation:pulse 3s ease-in-out infinite}
+body:not([data-s=GIFT]):not([data-s=OPENING]) #paper{opacity:0;visibility:hidden}
+body:not([data-s=GIFT]):not([data-s=OPENING]):not([data-s=SNOW]) #night,body[data-s=SNOW] #night{opacity:1}
+
+#msg{position:fixed;right:10vw;top:25%;text-align:right;color:#fff;text-shadow:0 2px 8px #0008;opacity:0;transition:opacity .8s .8s;white-space:nowrap}
+#l1{font:clamp(26px,4.3vw,68px)/1.7 'Great Vibes',cursive;padding:0 .15em}
+#l2{font:italic 400 clamp(19px,2.2vw,34px)/1.6 'Cormorant Garamond',serif;color:#ffd47a;letter-spacing:.04em;margin-top:.3em;padding:0 .2em}
+body[data-s=MESSAGE] #msg{opacity:1}
+body[data-s=DISSOLVE] #msg{opacity:0;transition:opacity .4s}
+#frost{opacity:0;transition:opacity .7s}
+body[data-s=MESSAGE] #frost{opacity:1}
+#hint{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));width:100%;text-align:center;font:italic 18px 'Cormorant Garamond',serif;color:#F4EBDD;text-shadow:0 1px 6px #000;pointer-events:none}
+#snd,#again{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;font:15px 'EB Garamond',serif;background:#F4EBDDdd;color:#405747;border:1px solid #D6B77A;border-radius:20px;padding:5px 14px;cursor:pointer}
+#again{right:auto;left:12px}
+@media(orientation:portrait){#bg{background-size:145% auto;-webkit-mask:linear-gradient(transparent 52%,#000 66%);mask:linear-gradient(transparent 52%,#000 66%)}#msg{right:8vw;top:30%}#l1{font-size:7vw}#l2{font-size:5vw}}
+@keyframes in{from{opacity:0;transform:scale(.85)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes pulse{50%{opacity:.4}}
+@keyframes breathe{to{transform:scale(1.025)}}
+#frost{transition:opacity 2s ease-in}
+body[data-s=MESSAGE] #msg{transition:opacity .3s 2s}
+#bg{filter:saturate(1.05) brightness(1.04) sepia(.06)}
+@media (orientation:portrait){
+  #bg{
+    background-size:cover;
+    background-position:left bottom;
+    transform-origin:left bottom;
+    -webkit-mask:none;
+    mask:none;
+  }
+}
+#dtap{position:fixed;left:50%;top:calc(50% + 75px);translate:-50% -50%;white-space:nowrap;
+  font:italic 22px 'EB Garamond',serif;color:#F4EBDD;text-shadow:0 1px 8px #000;
+  pointer-events:none;opacity:0;transition:opacity .8s}
+#dtap.show{opacity:1}
