@@ -36,7 +36,7 @@ function drawFx(dt){c.fillStyle='#ffedbc';
  sparks=sparks.filter(p=>(p.l-=dt)>0);for(const p of sparks){p.x+=p.vx*dt;p.y+=p.vy*dt;c.globalAlpha=Math.min(1,p.l);c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fill()}
  rings=rings.filter(r=>(r.t+=dt)<1.2);c.strokeStyle='#fff3cf';c.lineWidth=2;for(const r of rings){c.globalAlpha=1-r.t/1.2;c.beginPath();c.arc(r.x,r.y,r.t*260,0,TAU);c.stroke()}c.globalAlpha=1}
 
-function lights(){const w=Math.max(W,H*783/402),h=w*402/783,ox=H>W?0:(W-w)/2,oy=H-h;
+function lights(){const w=Math.max(W,H*783/402),h=w*402/783,ox=H>W?W/2-.3*w:(W-w)/2,oy=H-h;
  [[160,32],[150,75],[120,125],[185,120],[95,195],[170,200],[215,215],[70,265],[150,270],[60,330],[190,325],[260,330],[298,234],[340,240],[765,170]].forEach(([x,y],i)=>{const X=ox+x/783*w,Y=oy+y/402*h,r=w/110,g=c.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,'#ffd88a');g.addColorStop(1,'#ffd88a00');c.globalAlpha=.2+.3*Math.sin(now*2+i*2.3)**2;c.fillStyle=g;c.fillRect(X-r,Y-r,r*2,r*2)});c.globalAlpha=1}
 /* frosted glass over the message */
 let prev=null;
